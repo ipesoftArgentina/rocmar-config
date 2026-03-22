@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────
+# Authorization Server — dev
+# ─────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db
+    username: auth
+    password: auth_dev_pass
+
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        token:
+          access-token-time-to-live: 60m   # Más largo en dev para no renovar constantemente

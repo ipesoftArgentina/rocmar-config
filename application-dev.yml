@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────
+# Overrides globales — ambiente dev
+# ─────────────────────────────────────────────
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate        # Flyway maneja DDL; solo validar
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    com.tuempresa: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoint:
+    health:
+      show-details: always      # En dev siempre visible
+
+# Kafka dev apunta a broker local
+spring.kafka:
+  bootstrap-servers: localhost:9092
+  producer:
+    acks: 1                     # Menos durabilidad, más velocidad en dev
+  consumer:
+    auto-offset-reset: earliest
+
+# Deshabilitar SSL en dev
+server:
+  ssl:
+    enabled: false

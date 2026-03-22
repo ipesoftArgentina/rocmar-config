@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────
+# Spring Authorization Server — defaults
+# ─────────────────────────────────────────────
+spring:
+  application:
+    name: authorization-server
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/auth_db
+    username: ${DB_USER:auth}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 15
+
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: ${AUTH_SERVER_URL}
+        token:
+          access-token-time-to-live: 15m
+          refresh-token-time-to-live: 8h
+          authorization-code-time-to-live: 5m
+
+server:
+  port: 9000
+
+# Custom claims añadidos en JwtCustomizer
+app:
+  jwt:
+    custom-claims:
+      - channel       # b2c | b2b
+      - org_id        # para usuarios B2B
+      - org_role      # BUYER | ADMIN | VIEWER

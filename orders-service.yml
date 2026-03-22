@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────
+# Orders Service — defaults (todos los perfiles)
+# ─────────────────────────────────────────────
+spring:
+  application:
+    name: orders-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/orders_db
+    username: ${DB_USER:orders}
+    password: ${DB_PASSWORD}          # Inyectado desde Vault
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD}
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: orders-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.tuempresa.shared.events"
+
+server:
+  port: 8081
+
+# Kafka topics propios del servicio
+app:
+  kafka:
+    topics:
+      order-placed: order.placed.v1
+      order-cancelled: order.cancelled.v1
+      order-confirmed: order.confirmed.v1
+  outbox:
+    polling-delay-ms: 1000      # Frecuencia del Outbox poller
+
+# Idempotency key TTL (Redis)
+  idempotency:
+    ttl-seconds: 86400          # 24hs
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventory-client:
+        base-config: default
+      payment-client:
+        base-config: default
+        wait-duration-in-open-state: 20s   # Pagos: más tiempo en open

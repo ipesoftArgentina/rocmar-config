@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────
+# Template: application.yml LOCAL de cada microservicio
+# Solo contiene lo mínimo para arrancar y conectarse al Config Server.
+# El resto de la configuración viene del Config Server.
+# ─────────────────────────────────────────────
+spring:
+  application:
+    name: orders-service          # ← Cambiar por cada servicio
+
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+
+  cloud:
+    config:
+      username: ${CONFIG_SERVER_USER:config-admin}
+      password: ${CONFIG_SERVER_PASSWORD:changeme}
+      fail-fast: true             # Si el Config Server no responde, no arrancar
+      retry:
+        max-attempts: 6
+        initial-interval: 1500
+        max-interval: 10000
+        multiplier: 1.5
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}

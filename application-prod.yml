@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────
+# Overrides globales — ambiente prod
+# ─────────────────────────────────────────────
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    root: WARN
+    com.tuempresa: INFO
+    org.springframework.security: WARN
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-1:8761/eureka,http://eureka-2:8762/eureka
+
+spring.kafka:
+  bootstrap-servers: kafka-1:9092,kafka-2:9093,kafka-3:9094
+  producer:
+    acks: all                   # Durabilidad máxima
+    retries: 3
+    properties:
+      enable.idempotence: true
+  consumer:
+    auto-offset-reset: latest
+  ssl:
+    enabled: true               # mTLS con brokers Kafka en prod
+
+server:
+  ssl:
+    enabled: true
+    key-store: /run/secrets/keystore.p12
+    key-store-type: PKCS12
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized

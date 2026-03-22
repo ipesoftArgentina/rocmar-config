@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────
+# BFF B2C — dev
+# ─────────────────────────────────────────────
+spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          spring-auth-server:
+            issuer-uri: http://localhost:9000/issuer/b2c
+        registration:
+          b2c-client:
+            client-secret: bff-b2c-dev-secret
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+      - http://localhost:4201

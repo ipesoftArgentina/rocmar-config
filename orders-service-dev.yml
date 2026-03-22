@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────
+# Orders Service — dev
+# ─────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders_db
+    username: orders
+    password: orders_dev_pass
+    hikari:
+      maximum-pool-size: 5
+
+  data:
+    redis:
+      host: localhost
+      password: ""               # Sin auth en dev
+
+  flyway:
+    locations: classpath:db/migration,classpath:db/testdata  # Seeds en dev
+
+app:
+  outbox:
+    polling-delay-ms: 3000      # Menos agresivo en dev
+
+logging:
+  level:
+    com.tuempresa.orders: DEBUG

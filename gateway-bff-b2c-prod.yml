@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────
+# BFF B2C — prod
+# ─────────────────────────────────────────────
+spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          spring-auth-server:
+            issuer-uri: https://auth.tudominio.com/issuer/b2c
+        registration:
+          b2c-client:
+            client-secret: ${BFF_B2C_SECRET}   # Desde Vault
+
+app:
+  cors:
+    allowed-origins:
+      - https://www.tudominio.com
+      - https://app.tudominio.com
+
+server:
+  ssl:
+    enabled: true

@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────
+# Authorization Server — prod
+# ─────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:5432/auth_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: https://auth.tudominio.com
+        token:
+          access-token-time-to-live: 15m    # Corto en prod por seguridad
+          refresh-token-time-to-live: 8h

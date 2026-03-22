@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────
+# Orders Service — prod
+# ─────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:5432/orders_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: true
+
+  flyway:
+    locations: classpath:db/migration   # Sin testdata en prod
+    out-of-order: false
+    validate-on-migrate: true
+
+app:
+  outbox:
+    polling-delay-ms: 500       # Más agresivo en prod
+
+logging:
+  level:
+    com.tuempresa.orders: INFO
